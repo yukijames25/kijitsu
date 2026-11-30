@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kijitsu（期日）— 期限と営業日を正しく数える</title>
+<style>
+  :root { --paper:#f7f5ef; --ink:#1f2328; --sub:#5d6670; --line:#d9d4c7; --accent:#b2361d; --warn:#8a5a00; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Sans JP","Yu Gothic UI","Yu Gothic","Hiragino Sans",sans-serif; line-height:1.6; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { margin:0; font-size:32px; letter-spacing:-0.01em; } h1 span { color:var(--accent); }
+  .lead { color:var(--sub); margin:4px 0 20px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .tabs button { font:inherit; padding:8px 12px; border:2px solid var(--ink); background:var(--card); color:var(--ink); border-radius:10px; cursor:pointer; }
+  .tabs button[aria-selected="true"] { background:var(--ink); color:#fff; }
+  .card { background:var(--card); border:2px solid var(--ink); border-radius:14px; padding:16px; }
+  label { display:block; margin:10px 0 4px; font-weight:700; font-size:14px; }
+  input[type=date], input[type=number], select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); max-width:100%; }
+  input[type=number] { width:7em; }
+  .row { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end; }
+  .check { font-weight:400; display:flex; gap:6px; align-items:flex-start; margin:6px 0; }
+  .result { margin-top:16px; border-top:1px dashed var(--line); padding-top:12px; }
+  .big { font-size:28px; font-weight:900; color:var(--accent); }
+  .result h3 { margin:14px 0 4px; font-size:14px; color:var(--sub); }
+  .result ul { margin:0; padding-left:20px; }
+  .warn { margin-top:10px; padding:8px 10px; border-radius:8px; background:#fff4db; color:var(--warn); font-weight:700; }
+  .err { color:var(--accent); font-weight:700; }
+  .note { font-size:13px; color:var(--sub); margin-top:20px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>kiji<span>tsu</span>（期日）</h1>
+  <p class="lead">「〇日以内」「〇営業日後」「〇か月以内」を、祝日・年末年始・初日不算入まで入れて数えます。通信はしません。</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="days" aria-selected="true">〇日以内</button>
+    <button type="button" role="tab" data-tab="months" aria-selected="false">〇か月以内</button>
+    <button type="button" role="tab" data-tab="biz" aria-selected="false">〇営業日後／前</button>
+    <button type="button" role="tab" data-tab="between" aria-selected="false">間の営業日数</button>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><label for="start" id="startLabel">起算のもとになる日（できごとの日）</label><input type="date" id="start"></div>
+      <div data-for="days months biz"><label for="n" id="nLabel">日数</label><input type="number" id="n" value="7"></div>
+      <div data-for="between"><label for="end">終わりの日</label><input type="date" id="end"></div>
+    </div>
+    <div data-for="days months">
+      <label for="mode">末日が休みのときの延長</label>
+      <select id="mode">
+        <option value="civil">民法 142 条（日曜・祝日なら翌日）</option>
+        <option value="admin">行政手続き（土日・祝日・12/29〜1/3 なら翌日）</option>
+        <option value="none">延長しない</option>
+      </select>
+      <label class="check"><input type="checkbox" id="first"> 初日も数える（午前 0 時から始まる期間や、法律・契約で初日算入とされている場合）</label>
+      <div id="civilOpts">
+        <label class="check"><input type="checkbox" id="sat"> 土曜日も休日として延長する</label>
+        <label class="check"><input type="checkbox" id="ye"> 年末年始（12/29〜1/3）も休日として延長する</label>
+      </div>
+    </div>
+    <div data-for="biz between">
+      <label class="check"><input type="checkbox" id="bizYe" checked> 年末年始（12/29〜1/3）を休みにする</label>
+    </div>
+    <div class="result" id="out" aria-live="polite"></div>
+  </div>
+
+  <p class="note">目安です。法律・契約・提出先が独自の数え方を決めていることがあります。最後は提出先・相手方に確認してください。<br>
+  祝日データ: <span id="src"></span></p>
+</main>
+<script src="data/holidays.js"></script>
+<script src="core/kijitsu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

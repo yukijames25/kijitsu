@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>kijitsu hero</title>
+<!-- Source of assets/hero.png. Render: msedge --headless=new --hide-scrollbars --screenshot=hero.png --window-size=1280,640 hero.html -->
+<!-- Numbers: 29/29 from node tests/run.js; 1,067 / 1955-2027 from data/SOURCE.md. Example = test 02 (2026/12/25 + 7 days, admin mode). -->
+<style>
+  :root { --paper:#f7f5ef; --ink:#1f2328; --sub:#5d6670; --line:#d9d4c7; --accent:#b2361d; --skip:#e9e4d8; }
+  html, body { margin:0; width:1280px; height:640px; background:var(--paper); overflow:hidden; font-family:"Noto Sans JP","Yu Gothic UI","Yu Gothic",sans-serif; color:var(--ink); }
+  .left { position:absolute; left:72px; top:62px; width:600px; }
+  .word { font-size:98px; font-weight:900; letter-spacing:-0.03em; line-height:1; white-space:nowrap; }
+  .word .m { color:var(--accent); }
+  .kana { margin-top:14px; font-size:19px; font-weight:700; color:var(--sub); letter-spacing:0.06em; }
+  .kana b { color:var(--accent); font-weight:900; }
+  .tag { margin-top:24px; font-size:37px; font-weight:900; line-height:1.38; white-space:nowrap; }
+  .sub { margin-top:14px; font-size:19px; color:var(--sub); line-height:1.6; white-space:nowrap; }
+  .stats { position:absolute; left:72px; top:470px; display:flex; gap:13px; }
+  .stat { width:182px; box-sizing:border-box; background:#fff; border:2px solid var(--ink); border-radius:12px; padding:12px 14px 13px; box-shadow:5px 5px 0 var(--line); }
+  .stat .n { font-size:34px; font-weight:900; line-height:1.1; letter-spacing:-0.01em; }
+  .stat .l { margin-top:6px; font-size:13px; font-weight:700; color:var(--sub); line-height:1.45; white-space:nowrap; }
+  .card { position:absolute; right:64px; top:100px; width:500px; box-sizing:border-box; background:#fff; border:3px solid var(--ink); border-radius:16px; box-shadow:10px 10px 0 var(--line); padding:20px 24px; }
+  .card h3 { margin:0 0 10px; font-size:17px; color:var(--sub); font-weight:700; }
+  .q { font-size:19px; font-weight:700; }
+  .cal { display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; margin:14px 0 12px; }
+  .cal div { height:46px; border-radius:8px; border:1px solid var(--line); font-size:16px; font-weight:700; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; }
+  .cal small { font-size:10px; font-weight:400; color:var(--sub); }
+  .cal .h { color:var(--sub); border:0; height:20px; font-size:13px; }
+  .cal .z { background:#fafafa; color:#c9c4b8; }
+  .cal .c { background:#fff; }
+  .cal .s { background:var(--skip); color:var(--sub); text-decoration:line-through; }
+  .cal .e { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .cal .e small { color:#fff; }
+  .ans { font-size:30px; font-weight:900; color:var(--accent); }
+  .why { font-size:14px; color:var(--sub); line-height:1.6; margin-top:6px; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="word">kiji<span class="m">tsu</span></div>
+    <div class="kana"><b>期日</b>の計算　1 枚の HTML・通信なし</div>
+    <div class="tag">「7 日以内」の最後の日を、<br>根拠つきで数える。</div>
+    <div class="sub">初日不算入・祝日・年末年始・応当日なしの月まで。<br>飛ばした日と条文を、必ず一緒に出す。</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">29/29</div><div class="l">手で決めた正解と<br>一致したテスト</div></div>
+    <div class="stat"><div class="n">1,067 件</div><div class="l">内閣府の祝日 CSV<br>1955〜2027 年</div></div>
+    <div class="stat"><div class="n">0 件</div><div class="l">外への通信<br>CSP で止めている</div></div>
+  </div>
+  <div class="card">
+    <h3>行政手続きモード（行政機関の休日）</h3>
+    <div class="q">2026/12/25 に受け取った。7 日以内に届出。</div>
+    <div class="cal">
+      <div class="h">日</div><div class="h">月</div><div class="h">火</div><div class="h">水</div><div class="h">木</div><div class="h">金</div><div class="h">土</div>
+      <div class="z">20</div><div class="z">21</div><div class="z">22</div><div class="z">23</div><div class="z">24</div><div class="z">25<small>起算しない</small></div><div class="c">26<small>1 日目</small></div>
+      <div class="c">27<small>2</small></div><div class="c">28<small>3</small></div><div class="c">29<small>4</small></div><div class="c">30<small>5</small></div><div class="c">31<small>6</small></div><div class="s">1/1<small>元日</small></div><div class="s">2<small>年末年始</small></div>
+      <div class="s">3<small>年末年始</small></div><div class="e">1/4<small>期限</small></div><div class="z">5</div><div class="z">6</div><div class="z">7</div><div class="z">8</div><div class="z">9</div>
+    </div>
+    <div class="ans">期限 2027/1/4（月）</div>
+    <div class="why">7 日目の 1/1 は元日。1/2・1/3 も行政機関の休日なので翌日へ。<br>民法 140 条（初日不算入）・行政機関の休日に関する法律 2 条</div>
+  </div>
+</body>
+</html>
