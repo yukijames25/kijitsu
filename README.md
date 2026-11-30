@@ -6,6 +6,8 @@
 
 ![kijitsu: 期限を、根拠つきで数える。](assets/hero.png)
 
+**すぐ試す：<https://yukijames25.github.io/kijitsu/>**
+
 ## 困りごと
 *The problem*
 
